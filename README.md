@@ -14,7 +14,7 @@ A multi-page Streamlit app that rebuilds the Assignment 7 Power BI report and ad
 | Client Explorer | Which clients match, and how is one doing against its benchmark? | New |
 | About | What do the numbers mean, and can I trust them? | New |
 
-**Main finding beyond Power BI:** 8 of 25 advisors have a 2024 fee rate 2 bps or more away from the firm's 45.5 bps. That is client mix, not pricing: after adjusting for client tier, no advisor is more than 0.5 bps away. The scorecard shows both gaps so the flag is not misread.
+**Main finding beyond Power BI:** 9 of 25 advisors have a 2024 fee rate 2 bps or more away from the firm's 45.5 bps. That is client mix, not pricing: after adjusting for client tier, no advisor is more than 0.5 bps away. The scorecard shows both gaps so the flag is not misread.
 
 ## Run and test locally
 
@@ -29,7 +29,7 @@ Test output:
 
 ```
 ...............                                                          [100%]
-15 passed in 1.45s
+16 passed in 1.31s
 ```
 
 ## App check: 2024, all tiers, all regions
@@ -45,18 +45,20 @@ Assignment 6 values are from `hw06/reports/measure_reconciliation.csv`. Power BI
 
 ## Review findings
 
-Claude reviewed the folder in the Claude desktop app session that wrote the code. **This was not Claude Code.** TODO: run Claude Code on `hw08/` (prompt 2 in `claude/ai_use_log.md`) and add its findings here.
+Claude reviewed the whole `hw08/` folder twice, both times in the Claude desktop app: once while building (7 Dec) and once after deployment (9 Dec). **Neither review was run in Claude Code.**
 
 | # | Finding | Decision |
 |---|---|---|
-| 1 | The app crashed on Streamlit 1.50: `st.metric(delta_arrow=...)` needs a newer version | **Fixed:** replaced with a caption |
-| 2 | Streamlit 1.50 shows a yellow deprecation notice for `width="stretch"` on Plotly charts. 1.51 does not | **Fixed:** `requirements.txt` asks for `streamlit>=1.51` |
-| 3 | The raw fee gap flags advisors for their client mix | **Fixed:** added a mix-adjusted gap and a test |
-| 4 | Blue meant "total" in the waterfall but "net flows" in the bars beside it | **Fixed:** blue is net flows in both |
-| 5 | 2023 Net Flows include $1.6M dated after the client left | **Won't fix:** the Assignment 6 measure includes it, and the numbers must match. Listed as a limitation; 2024 is not affected |
-| 6 | `st.cache_data` hands each rerun a copy of the 129,547-row client table | **Won't fix:** about 11 MB, and the copy protects the cache from being changed by a page |
+| 1 | **Balances vs. flows:** the Advisor scorecard flagged on the exact fee gap but showed it rounded. Amanda Dudley (2024, +1.993 bps) showed "+2.0 bps" with the flag "In line". Same for Maria Montgomery in 2022 | **Fixed** (9 Dec): `fee_flag()` judges the gap as shown, to 0.1 bps; new test `test_fee_flag_matches_the_rounded_gap_on_screen`. 2024 count is now 9 of 25 advisors, not 8 |
+| 2 | **Balances vs. flows checked:** AUM and client counts use the last month only; fees and flows are summed; rates are rebuilt from sums; suspect returns are out of both alpha parts | **No change needed:** covered by the trap, first-year, alpha and tier tests |
+| 3 | **Deployment:** the app crashed on Streamlit 1.50 because `st.metric(delta_arrow=...)` needs a newer version | **Fixed** (7 Dec): replaced with a caption |
+| 4 | **Deployment:** Streamlit 1.50 shows a deprecation notice for `width="stretch"` on Plotly charts | **Fixed** (7 Dec): `requirements.txt` asks for `streamlit>=1.51` |
+| 5 | **Caching:** `get_data()` is cached once for the server, but each session keeps its own copy of the client table in `st.session_state` (10.8 MB) | **Won't fix:** about 90 sessions at once would still fit in Community Cloud's memory, and the copy stops a page from changing the cached data |
+| 6 | **Empty states:** Segment Detail compares this year and last year month by month by position, which would crash if a segment were missing a month | **Won't fix:** every year × tier × region has all 12 months (checked); clearing a sidebar filter stops the page before this line |
+| 7 | **Data:** 2023 Net Flows include $1.6M dated after the client left | **Won't fix:** the Assignment 6 measure includes it, and the numbers must match. Listed as a limitation; 2024 is not affected |
+| 8 | **Fee gaps:** the raw gap flags advisors for their client mix | **Fixed** (7 Dec): added a mix-adjusted gap and a test |
 
-Also checked: 400 page and filter combinations (every year × tier × region, plus the defaults) ran with no errors, and clearing a filter shows a warning on every page.
+Also checked on 9 Dec: 400 page and filter combinations (every year × tier × region, plus the defaults) ran with no errors, and clearing a filter shows a warning on every page.
 
 ## Known limitations
 

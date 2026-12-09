@@ -90,6 +90,15 @@ def test_advisor_fee_gaps_are_client_mix(y2024):
     assert max(abs(g) for g in gaps) < 0.5
 
 
+def test_fee_flag_matches_the_rounded_gap_on_screen(y2024):
+    firm = m.effective_fee_rate_bps(y2024)
+    dudley = y2024[y2024["advisor"] == "Amanda Dudley"]
+    gap = m.effective_fee_rate_bps(dudley) - firm
+    assert gap == pytest.approx(1.993, abs=1e-3)  # shown as +2.0 bps
+    assert m.fee_flag(gap) == "Above firm"
+    assert m.fee_flag(1.94) == "In line" and m.fee_flag(-1.96) == "Below firm"
+
+
 @pytest.mark.parametrize("value, text", [
     (12_729_572_078.86, "$12.73B"), (77_513_055.26, "$77.5M"), (-1_200_000, "-$1.2M"),
     (-777_716_973.41, "-$777.7M"), (float("nan"), "n/a"),

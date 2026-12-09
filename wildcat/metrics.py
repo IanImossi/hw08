@@ -61,9 +61,10 @@ def mix_adjusted_fee_gap_bps(df: pd.DataFrame, firm: pd.DataFrame) -> float:
 
 
 def fee_flag(gap_bps: float) -> str:
-    """'Above firm' at +2 bps or more, 'Below firm' at -2 bps or less, otherwise 'In line'."""
+    """'Above firm' at +2 bps or more, 'Below firm' at -2 bps or less, judged on the gap as shown (0.1 bps)."""
     if pd.isna(gap_bps):
         return "n/a"
+    gap_bps = round(gap_bps, 1)  # +1.99 is shown as +2.0, so it must be flagged like +2.0
     if gap_bps >= FEE_GAP_THRESHOLD:
         return "Above firm"
     if gap_bps <= -FEE_GAP_THRESHOLD:
