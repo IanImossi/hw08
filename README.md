@@ -28,8 +28,8 @@ pytest -q
 Test output:
 
 ```
-...............                                                          [100%]
-16 passed in 1.31s
+................                                                         [100%]
+16 passed in 1.43s
 ```
 
 ## App check: 2024, all tiers, all regions
@@ -57,6 +57,18 @@ Claude reviewed the whole `hw08/` folder twice, both times in the Claude desktop
 | 6 | **Empty states:** Segment Detail compares this year and last year month by month by position, which would crash if a segment were missing a month | **Won't fix:** every year × tier × region has all 12 months (checked); clearing a sidebar filter stops the page before this line |
 | 7 | **Data:** 2023 Net Flows include $1.6M dated after the client left | **Won't fix:** the Assignment 6 measure includes it, and the numbers must match. Listed as a limitation; 2024 is not affected |
 | 8 | **Fee gaps:** the raw gap flags advisors for their client mix | **Fixed** (7 Dec): added a mix-adjusted gap and a test |
+
+### Independent review (9 Dec)
+
+A second Claude agent that had not seen the earlier work reviewed the whole folder against the assignment, on Claude's request. It ran the tests, compared every total with the raw CSVs, and ran every page through Streamlit's AppTest for each year, tier, region, Client Explorer filter and advisor, on Streamlit 1.68 and 1.51. **No exceptions and no wrong numbers.** It also confirmed the balance, flow, rate, alpha, 2020, caching and deployment rules. Like the first review, it ran in the Claude desktop app, not in Claude Code.
+
+| # | Finding | Decision |
+|---|---|---|
+| 9 | The test output pasted above had 15 dots but said "16 passed" | **Fixed:** re-pasted from a real run |
+| 10 | The About page stopped with a warning when a tier or region was cleared, hiding fixed text that does not depend on the filters | **Fixed:** About shows the filter caption without the empty-state stop (other pages still stop) |
+| 11 | The assignment wants the theme file at the repository root | **No change needed:** the app is deployed from the `hw08` repository, so `hw08/.streamlit/config.toml` is already at its root |
+| 12 | The review was not run in Claude Code, which Part F.2 asks for | **Won't fix:** not run in Claude Code before the deadline; stated here so it is not hidden |
+| 13 | The About summary is logged as used without edits, but Part F.3 asks for an edited summary | **Open:** see the AI log |
 
 Also checked on 9 Dec: 400 page and filter combinations (every year × tier × region, plus the defaults) ran with no errors, and clearing a filter shows a warning on every page.
 

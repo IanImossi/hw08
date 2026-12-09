@@ -14,7 +14,7 @@ def full_table(df: pd.DataFrame) -> None:
 
 
 st.title("About this app")
-ui.selection()
+ui.show_filters()  # no empty-state stop: this page is static text
 st.caption("The summary and definitions on this page are fixed text about 2024 (all tiers, all regions). "
            "They do not change with the filters.")
 

@@ -29,13 +29,19 @@ def stop_if_empty(df: pd.DataFrame, hint: str) -> None:
         st.stop()
 
 
-def selection() -> dict:
-    """Read the shared sidebar filters, show them in a caption, and return the filtered tables."""
+def show_filters() -> tuple:
+    """Show the shared sidebar filters in a caption and return (year, tiers, regions)."""
     year = st.session_state["f_year"]
     tiers = st.session_state["f_tier"]
     regions = st.session_state["f_region"]
     st.caption(f"Active filters: Year **{year}** · Client tier **{', '.join(tiers) or 'none'}** · "
                f"Region **{', '.join(regions) or 'none'}**")
+    return year, tiers, regions
+
+
+def selection() -> dict:
+    """Read the shared sidebar filters, show them in a caption, and return the filtered tables."""
+    year, tiers, regions = show_filters()
 
     def keep(df):
         return df[df["client_tier"].isin(tiers) & df["region"].isin(regions)]

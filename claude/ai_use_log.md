@@ -1,6 +1,6 @@
 # AI use log
 
-All four prompts went to Claude in the Claude desktop app, in one conversation with access to my `hw08` folder. None of them was run in Claude Code.
+All five prompts went to Claude in the Claude desktop app, in one conversation with access to my `hw08` folder. None of them was run in Claude Code.
 
 ## Prompt 1: build the assignment (7 Dec)
 
@@ -49,3 +49,16 @@ Claude reviewed the whole `hw08/` folder for balances vs. flows, caching, empty 
 **What I used:** the fix in `fee_flag()`, the new test (16 tests now pass), and the findings table.
 
 **What I changed:** I kept the fix, so the headline is now "9 of 25 advisors", not 8.
+
+## Prompt 5: second review (9 Dec)
+
+**Prompt:** "Can you run the code in a claude code review and add the changes needed in the redme and log"
+
+Claude cannot open the Claude Code app on my computer, so it started a separate Claude agent that had not seen the earlier work. The agent reviewed the whole folder for balances vs. flows, caching, empty states and deployment readiness. It found no code bugs and five documentation or requirement gaps (findings 9 to 13 in `README.md`).
+
+**Claude's error, caught by the review:** the README Claude wrote earlier showed test output with 15 dots next to "16 passed". Claude had edited the count by hand without re-running the tests and pasting the real output.
+
+**What I used:** the two fixes (real test output; the About page no longer stops when a filter is cleared) and the findings table.
+
+**What I changed:** nothing beyond the fixes.
+
