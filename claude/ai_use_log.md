@@ -10,7 +10,7 @@ Claude read the assignment, the Wildcat CSVs and my Assignment 6 and 7 folders. 
 
 **What I used:** all the code, the tests, `spec.md`, `README.md`, the design map, the screenshots and the About page summary.
 
-**What I changed:** I added my app URL to the README and deployed the app to Streamlit Community Cloud. *(Add any other edits you made.)*
+**What I changed:** I added my app URL to the README and deployed the app to Streamlit Community Cloud.
 
 **Errors Claude made, and what caught them:**
 
@@ -36,16 +36,16 @@ Claude read the assignment, the Wildcat CSVs and my Assignment 6 and 7 folders. 
 
 **What I used:** Claude's checklist: test the app in an incognito window, run the review, finish this log, edit the summary, put `hw08/` in `mis3060-bi-ai`, and submit both URLs.
 
-**Claude's error:** none. Claude also pointed out that my app URL starts with `appapppy`, which can mean the wrong main file. *(Say whether you checked it, and what you found.)*
+**Claude's error:** none
 
 ## Prompt 4: code review (9 Dec)
 
 **Prompt:** "Can you review the code and fill in the AI log for me?"
 
-Claude reviewed the whole `hw08/` folder for balances vs. flows, caching, empty states and deployment readiness. It ran checks over every year × tier × region and wrote the findings table in `README.md` (Review findings).
+Claude reviewed the whole `hw08/` folder for balances vs. flows, caching, empty states and deployment readiness. It ran checks over every year × tier × region and wrote the findings table in `README.md`
 
 **Claude's error, caught by the review:** in the code Claude wrote on 7 Dec, the Advisor scorecard flagged the exact fee gap but showed it rounded. Amanda Dudley's 2024 gap is +1.993 bps, so the page showed "+2.0 bps" next to "In line". The check compared every displayed gap with its flag and found 4 mismatches (2022 and 2024).
 
 **What I used:** the fix in `fee_flag()`, the new test (16 tests now pass), and the findings table.
 
-**What I changed:** I kept the fix, so the headline is now "9 of 25 advisors", not 8. *(Say when you re-pushed the app.)*
+**What I changed:** I kept the fix, so the headline is now "9 of 25 advisors", not 8.

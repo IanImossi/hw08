@@ -1,6 +1,6 @@
 # Wildcat Capital Insights (HW8)
 
-**App:** (https://appapppy-zb39vfjr4q9wmvkpxd4ams.streamlit.app/)
+**App:** https://appapppy-ajijnoqpsdztiwxv7oe5hh.streamlit.app/
 
 A multi-page Streamlit app that rebuilds the Assignment 7 Power BI report and adds advisor and client drill-downs. MIS3060, Ian Imossi.
 
